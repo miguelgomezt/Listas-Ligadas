@@ -17,7 +17,11 @@ public class ListaDobleCircular<P> {
             cabeza.next = cabeza;
             cabeza.prev = cabeza;
         }else{
-
+            NodoDoble<P> ultimo = cabeza.prev;
+            nuevo.next = cabeza;
+            nuevo.prev = ultimo;
+            ultimo.next = nuevo;
+            cabeza.prev = nuevo;
         }
     }
 }
