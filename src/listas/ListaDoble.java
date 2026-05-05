@@ -93,4 +93,75 @@ public class ListaDoble<V> {
             return -1;
     }
 ///Todo eliminar con el dato o por posicion
+
+    public void eliminarPorDato(V dato){
+        if (cabeza == null){
+            System.out.println("Error: dato no existe");
+            return;
+        }
+        NodoDoble<V> actual = cabeza;
+        while (actual.next != null){
+            if(actual.dato.equals(dato)){
+
+                ///Caso 1: un solo nodo
+            if(cabeza == cola){
+                cabeza = cola = null;
+                }
+                ///Caso 2: eliminar cabeza
+            else if (actual == cabeza) {
+                cabeza = cabeza.next;
+                cabeza = cola = null;
+                }
+                ///Caso 3: eliminar cola
+            else if (actual == cola) {
+                cola = cola.prev;
+                cola.next = null;
+                }
+                ///Caso 4: nodo es medio
+            else{
+                actual.prev.next = actual.next;
+                actual.next.prev = actual.prev;
+                }
+            tamano--;
+            return;
+            }
+            actual = actual.next;
+        }
+        System.out.println("null");
+    }
+
+    public void eliminarPosicion(int posicion){
+        if (posicion<0||posicion>=tamano){
+            System.out.println("Error: posicion no valido");
+            return;
+        }
+        ///Caso 1: Eliminar cabeza
+        if(posicion == 0){
+            if(cabeza == cola){
+                cabeza = cola = null;
+            }else{
+                cabeza = cabeza.next;
+                cabeza.prev = null;
+            }
+            tamano--;
+            return;
+        }
+
+        ///Caso 2: Eliminar cola
+        if(posicion == tamano-1){
+            cola = cola.prev;
+            cola.next = null;
+            tamano--;
+            return;
+        }
+
+        ///Caso 3: nodo intermedio
+        NodoDoble<V> actual = cabeza;
+        for(int i = 0; i < posicion; i++){
+            actual = actual.next;
+        }
+        actual.next.prev = actual.prev;
+        actual.prev.next = actual.next;
+        tamano--;
+    }
 }
